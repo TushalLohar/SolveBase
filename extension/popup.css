@@ -1087,3 +1087,11 @@ input:focus {
     transition-duration: 0.01ms !important;
   }
 }
+
+.repo-disclosure.needs-consent {
+  padding: 6px;
+  border-radius: 7px;
+  outline: 2px solid #a61c23;
+  background: var(--red-soft);
+  color: #a61c23;
+}
