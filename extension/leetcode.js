@@ -286,6 +286,37 @@ export async function fetchSubmissions(limit = 20) {
   }));
 }
 
+// Every accepted submission of the signed-in user, newest first.
+export async function listAllAccepted() {
+  await username();
+  const accepted = [];
+  let offset = 0;
+  let lastKey = null;
+  // The page limit bounds the loop if LeetCode keeps reporting more.
+  for (let page = 0; page < 500; page++) {
+    const data = await gql(
+      `query submissionList($offset: Int!, $limit: Int!, $lastKey: String) {
+        submissionList(offset: $offset, limit: $limit, lastKey: $lastKey) {
+          lastKey hasNext
+          submissions { id title titleSlug statusDisplay }
+        }
+      }`,
+      { offset, limit: 20, lastKey },
+      "submissionList",
+    );
+    const list = data.submissionList;
+    if (!list) throw transientError("LeetCode did not return your submission history. Try again.");
+    for (const s of list.submissions || []) {
+      if (s.statusDisplay !== "Accepted") continue;
+      accepted.push({ id: String(s.id), title: s.title, slug: s.titleSlug });
+    }
+    if (!list.hasNext) break;
+    offset += 20;
+    lastKey = list.lastKey;
+  }
+  return accepted;
+}
+
 async function fetchSource(sub) {
   const details = await submissionDetails(sub.id, sub.slug);
   return details.code;
