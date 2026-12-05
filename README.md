@@ -29,7 +29,9 @@ public solutions repository. Private repositories are not supported.
 | GeeksforGeeks | Practice problems                             | Problem difficulty  |
 
 LeetCode contest and Explore editors are not supported in version 1.0.0. SolveBase detects new
-submissions while the extension is active; it does not bulk-import your submission history.
+submissions while the extension is active. To add earlier Codeforces and LeetCode solutions, select
+**Import** under **Past solutions**; other platforms have no history import. Keep a signed-in
+Codeforces tab open during the import.
 
 ## Sync and recovery
 
@@ -118,5 +120,3 @@ npm audit
 
 The scoped `minimatch` override supplies the patched matcher used by TypeScript ESLint until its
 upstream dependency range includes version 11.0.1 or newer.
-
-

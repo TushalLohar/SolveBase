@@ -1087,3 +1087,28 @@ input:focus {
     transition-duration: 0.01ms !important;
   }
 }
+
+.import-card {
+  display: grid;
+  gap: 6px;
+  margin-block: 8px;
+}
+
+.import-card h2,
+.import-card p {
+  margin: 0;
+}
+
+.import-card h2 {
+  font-size: 12px;
+}
+
+.import-card p {
+  color: var(--muted);
+  font-size: 10.5px;
+}
+
+.import-actions {
+  display: flex;
+  gap: 10px;
+}

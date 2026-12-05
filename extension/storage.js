@@ -15,6 +15,7 @@ export const KEYS = {
   lastSync: "lastSync",
   githubAuthNoticeAt: "githubAuthNoticeAt",
   projectRepoStarred: "projectRepoStarred",
+  importJob: "importJob",
   schemaVersion: "schemaVersion",
 };
 
@@ -100,5 +101,6 @@ export async function clearWorkState() {
     set(KEYS.processed, {}),
     set(KEYS.pendingSubmissions, []),
     remove(KEYS.readmeDirty),
+    remove(KEYS.importJob),
   ]);
 }

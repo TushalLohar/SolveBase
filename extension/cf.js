@@ -51,7 +51,7 @@ function extFor(language) {
   return hit ? hit[1] : "txt";
 }
 
-function problemKey(sub) {
+export function problemKey(sub) {
   const p = sub.problem || {};
   const contest = p.contestId ?? sub.contestId ?? "0";
   const index = p.index ?? sub.problemIndex ?? sub.index ?? "";
@@ -92,6 +92,10 @@ async function apiGet(path) {
 
 export async function getRecentSubmissions(handle, count = 200) {
   return apiGet(`user.status?handle=${encodeURIComponent(handle)}&from=1&count=${count}`);
+}
+
+export async function listAllSubmissions(handle) {
+  return apiGet(`user.status?handle=${encodeURIComponent(handle)}`);
 }
 
 export async function getContestSubmissions(handle, contestId) {
