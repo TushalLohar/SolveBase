@@ -105,6 +105,22 @@ function renderGithubStatus(config) {
   }
 }
 
+function renderImport(job) {
+  const running = job?.status === "running";
+  const paused = job?.status === "paused";
+  let text = "Add your earlier Codeforces and LeetCode solutions to the repository.";
+  if (job) {
+    const counts = `${job.imported} imported, ${job.skipped} already there, ${job.failed} failed`;
+    if (running) text = `Importing: ${job.remaining} of ${job.total} left. ${counts}.`;
+    else if (paused) text = `Paused: ${job.error} ${counts}.`;
+    else text = `Import finished. ${counts}.`;
+  }
+  $("importStatus").textContent = text;
+  $("importStart").textContent = paused ? "Resume" : running ? "Importing..." : "Import";
+  $("importStart").disabled = running;
+  $("importCancel").classList.toggle("hidden", !running && !paused);
+}
+
 function isSetupFlowActive(flow) {
   return Boolean(flow && ["authorizing", "saving", "finalizing"].includes(flow.status));
 }
@@ -235,6 +251,7 @@ function render(state) {
   }
 
   if (!configured) return;
+  renderImport(state.importJob);
 
   if ($("repoLine")) {
     $("repoLine").textContent = `${config.owner}/${config.repo}`;
@@ -419,6 +436,20 @@ for (const [platformId] of accountPlatformFields) {
   $(platformId).addEventListener("change", syncAccountFieldStates);
 }
 syncAccountFieldStates();
+
+$("importStart").addEventListener("click", async () => {
+  $("importStart").disabled = true;
+  $("importStatus").textContent = "Reading your submission history...";
+  const result = await send({ type: "import-start" }).catch((error) => ({ error: error.message }));
+  if (result?.ok) return refresh();
+  $("importStatus").textContent = result?.error || "Could not start the import.";
+  $("importStart").disabled = false;
+});
+
+$("importCancel").addEventListener("click", async () => {
+  await send({ type: "import-cancel" });
+  refresh();
+});
 
 $("starRepo").addEventListener("click", async () => {
   const button = $("starRepo");
