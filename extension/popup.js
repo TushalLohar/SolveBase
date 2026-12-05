@@ -370,11 +370,21 @@ function readSetupForm() {
   return { handle, codechefHandle, gfgHandle, repo, platforms, repoVisibilityConfirmed };
 }
 
+function highlightConsent() {
+  const checkbox = $("repoPublicConsent");
+  const label = checkbox.closest(".repo-disclosure");
+  label.classList.add("needs-consent");
+  checkbox.setAttribute("aria-invalid", "true");
+  label.scrollIntoView({ block: "center" });
+  checkbox.focus({ preventScroll: true });
+}
+
 async function submitSetup(forceConnect) {
   const form = readSetupForm();
   if (form.error) {
     $("setupError").textContent = form.error;
     $("setupError").classList.remove("hidden");
+    if (!$("repoPublicConsent").checked) highlightConsent();
     return;
   }
 
