@@ -5,6 +5,7 @@ import * as cses from "./cses.js";
 import * as codechef from "./codechef.js";
 import * as gfg from "./gfg.js";
 import * as sync from "./sync.js";
+import * as importer from "./importer.js";
 import * as pending from "./pending.js";
 import * as gh from "./github.js";
 import * as oauth from "./oauth.js";
@@ -16,6 +17,7 @@ const WITNESS_TTL_MS = 15 * 60 * 1000;
 const GITHUB_AUTH_ALARM = "github-auth-health";
 const README_SYNC_ALARM = "readme-summary-sync";
 const PENDING_SYNC_ALARM = "pending-submission-sync";
+const IMPORT_ALARM = "history-import";
 const GITHUB_AUTH_NOTICE_ID = "solvebase-github-auth-required";
 const GITHUB_AUTH_NOTICE_COOLDOWN_MS = 24 * 60 * 60 * 1000;
 const PROJECT_REPO_OWNER = "TushalLohar";
@@ -29,6 +31,8 @@ let setupFlow = null;
 let readmeSyncTimer = null;
 let pendingSyncTimer = null;
 let pendingSyncRunning = null;
+let importTimer = null;
+let importRunning = false;
 
 function currentSetupFlow() {
   if (!setupFlow) return null;
@@ -71,6 +75,36 @@ function scheduleRepositorySummary(delayMs = 500) {
   }
 }
 
+// The alarm restarts the import if Chrome stops the service worker.
+function scheduleImport(delayMs = 0) {
+  if (importTimer) clearTimeout(importTimer);
+  importTimer = setTimeout(() => {
+    importTimer = null;
+    runImportStep().catch(() => scheduleImport(60_000));
+  }, delayMs);
+  chrome.alarms?.create?.(IMPORT_ALARM, {
+    delayInMinutes: Math.max(0.5, delayMs / 60_000 + 0.5),
+  });
+}
+
+async function runImportStep() {
+  if (importRunning) return;
+  importRunning = true;
+  let delayMs;
+  try {
+    const result = await importer.step();
+    delayMs = result.delayMs;
+    if (result.wrote) scheduleRepositorySummary(10_000);
+  } finally {
+    importRunning = false;
+  }
+  if (delayMs === null) {
+    await chrome.alarms?.clear?.(IMPORT_ALARM);
+    return;
+  }
+  scheduleImport(delayMs);
+}
+
 const PLATFORM_MESSAGE_HOSTS = {
   "cf-accepted": ["codeforces.com"],
   "lc-accepted": ["leetcode.com"],
@@ -98,6 +132,8 @@ const POPUP_MESSAGES = new Set([
   "star-project-repo",
   "save-config",
   "github-disconnect",
+  "import-start",
+  "import-cancel",
   "reset",
 ]);
 
@@ -889,6 +925,7 @@ chrome.runtime.onInstalled.addListener(() => {
       scheduleGithubAuthHealthCheck();
       scheduleRepositorySummary(1000);
       schedulePendingProcessing(1000);
+      scheduleImport(1000);
       return installLiveDetectors();
     })
     .catch(() => {});
@@ -898,6 +935,7 @@ chrome.runtime.onStartup.addListener(() => {
   scheduleGithubAuthHealthCheck();
   scheduleRepositorySummary(1000);
   schedulePendingProcessing(1000);
+  scheduleImport(1000);
   store
     .migrate()
     .then(() => checkGithubAuthHealth())
@@ -909,6 +947,8 @@ if (chrome.alarms?.onAlarm) {
     if (alarm.name === GITHUB_AUTH_ALARM) checkGithubAuthHealth().catch(() => {});
     if (alarm.name === README_SYNC_ALARM) scheduleRepositorySummary(0);
     if (alarm.name === PENDING_SYNC_ALARM) schedulePendingProcessing(0);
+    // A live timer already owns the next step and its backoff.
+    if (alarm.name === IMPORT_ALARM && !importTimer) scheduleImport(0);
   });
 }
 
@@ -1204,6 +1244,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
         lastSync,
         projectRepoStarred: projectRepoStarred === true,
         setupFlow: currentSetupFlow(),
+        importJob: importer.summarize(await importer.getJob()),
       });
     }
 
@@ -1401,6 +1442,21 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     if (msg.type === "github-disconnect") {
       await oauth.disconnect();
       await clearGithubAuthWarning();
+      return sendResponse({ ok: true });
+    }
+
+    if (msg.type === "import-start") {
+      const job = await importer.resume();
+      if (job?.status !== "running") await importer.start(await store.getConfig());
+      scheduleImport(0);
+      return sendResponse({ ok: true });
+    }
+
+    if (msg.type === "import-cancel") {
+      await importer.cancel();
+      if (importTimer) clearTimeout(importTimer);
+      importTimer = null;
+      await chrome.alarms?.clear?.(IMPORT_ALARM);
       return sendResponse({ ok: true });
     }
 
