@@ -379,6 +379,14 @@ function highlightConsent() {
   checkbox.focus({ preventScroll: true });
 }
 
+$("repoPublicConsent").addEventListener("change", () => {
+  const checkbox = $("repoPublicConsent");
+  if (!checkbox.checked) return;
+  checkbox.closest(".repo-disclosure").classList.remove("needs-consent");
+  checkbox.removeAttribute("aria-invalid");
+  $("setupError").classList.add("hidden");
+});
+
 async function submitSetup(forceConnect) {
   const form = readSetupForm();
   if (form.error) {
