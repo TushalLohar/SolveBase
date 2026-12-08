@@ -197,6 +197,7 @@ query submissionDetails($submissionId: Int!) {
     code
     lang { name verboseName }
     statusCode
+    user { username }
     question { questionId questionFrontendId title titleSlug topicTags { name slug } }
   }
 }`;
@@ -249,6 +250,13 @@ async function submissionDetails(id, slug = null) {
     const err = new Error(`LeetCode has not confirmed submission #${numericId} as accepted yet`);
     err.code = "unavailable";
     throw err;
+  }
+  const owner = details.user?.username;
+  if (owner) {
+    const signedIn = await username();
+    if (String(owner).toLowerCase() !== String(signedIn).toLowerCase()) {
+      throw new Error(`LeetCode submission #${numericId} belongs to another account`);
+    }
   }
   detailsCacheSet(key, details);
   return details;
