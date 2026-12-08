@@ -1,4 +1,3 @@
-// Shared filename, error, and HTML helpers for platform adapters.
 export function sanitizeName(name) {
   return (
     (name || "Problem")
