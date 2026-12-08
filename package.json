@@ -8,10 +8,11 @@
   },
   "scripts": {
     "dev": "vite dev",
-    "docs:generate": "node --experimental-strip-types scripts/generate-answer-reference.ts",
+    "docs:generate": "node --experimental-strip-types scripts/generate-answer-reference.ts && node --experimental-strip-types scripts/generate-sitemap.ts",
     "prebuild": "npm run docs:generate",
     "prebuild:dev": "npm run docs:generate",
     "build": "vite build",
+    "postbuild": "node --experimental-strip-types scripts/add-csp-hashes.ts",
     "build:dev": "vite build --mode development",
     "preview": "vite preview",
     "test": "node --experimental-strip-types --test tests/*.test.ts",
