@@ -285,7 +285,6 @@ function submissionUrl(contestCode, problemCode) {
   return `${CODECHEF}/${contestCode}/problems/${problemCode}`;
 }
 
-// Fetch problem difficulty rating from CodeChef API.
 const ratingCache = new Map();
 const RATING_TTL = 7 * 24 * 60 * 60 * 1000;
 
@@ -374,7 +373,6 @@ export const PLATFORM = {
     const language = details.language || sub.language || "";
     const ext = extFor(language);
 
-    // Rating-wise folder: e.g. "1600", "900", "500", "Unrated" (just like Codeforces)
     const folder = ratingFolder || "Unrated";
     const title = `${problemCode} - ${problemName}`;
 
