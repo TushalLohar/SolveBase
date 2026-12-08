@@ -137,6 +137,15 @@ function FaqPage() {
         <a href="/codeforces-to-github" className="underline underline-offset-4">
           Codeforces to GitHub
         </a>
+        <a href="/cses-to-github" className="underline underline-offset-4">
+          CSES to GitHub
+        </a>
+        <a href="/codechef-to-github" className="underline underline-offset-4">
+          CodeChef to GitHub
+        </a>
+        <a href="/geeksforgeeks-to-github" className="underline underline-offset-4">
+          GeeksforGeeks to GitHub
+        </a>
         <a href="/" className="underline underline-offset-4">
           Back to SolveBase
         </a>
