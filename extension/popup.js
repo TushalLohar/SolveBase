@@ -491,7 +491,6 @@ send({ type: "check-session" })
   .catch(() => {});
 refresh();
 
-// Visibility-aware polling: only poll while popup is active
 let pollTimer = setInterval(refresh, 3000);
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) {
