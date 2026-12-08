@@ -10,8 +10,11 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CodechefToGithubRouteImport } from './routes/codechef-to-github'
 import { Route as CodeforcesToGithubRouteImport } from './routes/codeforces-to-github'
+import { Route as CsesToGithubRouteImport } from './routes/cses-to-github'
 import { Route as FaqRouteImport } from './routes/faq'
+import { Route as GeeksforgeeksToGithubRouteImport } from './routes/geeksforgeeks-to-github'
 import { Route as GettingStartedRouteImport } from './routes/getting-started'
 import { Route as HowItWorksRouteImport } from './routes/how-it-works'
 import { Route as LeetcodeToGithubRouteImport } from './routes/leetcode-to-github'
@@ -22,14 +25,29 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CodechefToGithubRoute = CodechefToGithubRouteImport.update({
+  id: '/codechef-to-github',
+  path: '/codechef-to-github',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CodeforcesToGithubRoute = CodeforcesToGithubRouteImport.update({
   id: '/codeforces-to-github',
   path: '/codeforces-to-github',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CsesToGithubRoute = CsesToGithubRouteImport.update({
+  id: '/cses-to-github',
+  path: '/cses-to-github',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const FaqRoute = FaqRouteImport.update({
   id: '/faq',
   path: '/faq',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GeeksforgeeksToGithubRoute = GeeksforgeeksToGithubRouteImport.update({
+  id: '/geeksforgeeks-to-github',
+  path: '/geeksforgeeks-to-github',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GettingStartedRoute = GettingStartedRouteImport.update({
@@ -55,8 +73,11 @@ const PrivacyRoute = PrivacyRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/codechef-to-github': typeof CodechefToGithubRoute
   '/codeforces-to-github': typeof CodeforcesToGithubRoute
+  '/cses-to-github': typeof CsesToGithubRoute
   '/faq': typeof FaqRoute
+  '/geeksforgeeks-to-github': typeof GeeksforgeeksToGithubRoute
   '/getting-started': typeof GettingStartedRoute
   '/how-it-works': typeof HowItWorksRoute
   '/leetcode-to-github': typeof LeetcodeToGithubRoute
@@ -64,8 +85,11 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/codechef-to-github': typeof CodechefToGithubRoute
   '/codeforces-to-github': typeof CodeforcesToGithubRoute
+  '/cses-to-github': typeof CsesToGithubRoute
   '/faq': typeof FaqRoute
+  '/geeksforgeeks-to-github': typeof GeeksforgeeksToGithubRoute
   '/getting-started': typeof GettingStartedRoute
   '/how-it-works': typeof HowItWorksRoute
   '/leetcode-to-github': typeof LeetcodeToGithubRoute
@@ -74,8 +98,11 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/codechef-to-github': typeof CodechefToGithubRoute
   '/codeforces-to-github': typeof CodeforcesToGithubRoute
+  '/cses-to-github': typeof CsesToGithubRoute
   '/faq': typeof FaqRoute
+  '/geeksforgeeks-to-github': typeof GeeksforgeeksToGithubRoute
   '/getting-started': typeof GettingStartedRoute
   '/how-it-works': typeof HowItWorksRoute
   '/leetcode-to-github': typeof LeetcodeToGithubRoute
@@ -85,8 +112,11 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/codechef-to-github'
     | '/codeforces-to-github'
+    | '/cses-to-github'
     | '/faq'
+    | '/geeksforgeeks-to-github'
     | '/getting-started'
     | '/how-it-works'
     | '/leetcode-to-github'
@@ -94,8 +124,11 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/codechef-to-github'
     | '/codeforces-to-github'
+    | '/cses-to-github'
     | '/faq'
+    | '/geeksforgeeks-to-github'
     | '/getting-started'
     | '/how-it-works'
     | '/leetcode-to-github'
@@ -103,8 +136,11 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/codechef-to-github'
     | '/codeforces-to-github'
+    | '/cses-to-github'
     | '/faq'
+    | '/geeksforgeeks-to-github'
     | '/getting-started'
     | '/how-it-works'
     | '/leetcode-to-github'
@@ -113,8 +149,11 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CodechefToGithubRoute: typeof CodechefToGithubRoute
   CodeforcesToGithubRoute: typeof CodeforcesToGithubRoute
+  CsesToGithubRoute: typeof CsesToGithubRoute
   FaqRoute: typeof FaqRoute
+  GeeksforgeeksToGithubRoute: typeof GeeksforgeeksToGithubRoute
   GettingStartedRoute: typeof GettingStartedRoute
   HowItWorksRoute: typeof HowItWorksRoute
   LeetcodeToGithubRoute: typeof LeetcodeToGithubRoute
@@ -130,6 +169,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/codechef-to-github': {
+      id: '/codechef-to-github'
+      path: '/codechef-to-github'
+      fullPath: '/codechef-to-github'
+      preLoaderRoute: typeof CodechefToGithubRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/codeforces-to-github': {
       id: '/codeforces-to-github'
       path: '/codeforces-to-github'
@@ -137,11 +183,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CodeforcesToGithubRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/cses-to-github': {
+      id: '/cses-to-github'
+      path: '/cses-to-github'
+      fullPath: '/cses-to-github'
+      preLoaderRoute: typeof CsesToGithubRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/faq': {
       id: '/faq'
       path: '/faq'
       fullPath: '/faq'
       preLoaderRoute: typeof FaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/geeksforgeeks-to-github': {
+      id: '/geeksforgeeks-to-github'
+      path: '/geeksforgeeks-to-github'
+      fullPath: '/geeksforgeeks-to-github'
+      preLoaderRoute: typeof GeeksforgeeksToGithubRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/getting-started': {
@@ -177,8 +237,11 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CodechefToGithubRoute: CodechefToGithubRoute,
   CodeforcesToGithubRoute: CodeforcesToGithubRoute,
+  CsesToGithubRoute: CsesToGithubRoute,
   FaqRoute: FaqRoute,
+  GeeksforgeeksToGithubRoute: GeeksforgeeksToGithubRoute,
   GettingStartedRoute: GettingStartedRoute,
   HowItWorksRoute: HowItWorksRoute,
   LeetcodeToGithubRoute: LeetcodeToGithubRoute,
