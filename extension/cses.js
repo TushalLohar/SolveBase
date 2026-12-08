@@ -12,7 +12,6 @@ const { paced, noteOutcome, throttleBackoffMs } = pacer;
 const CSES = "https://cses.fi";
 const REQUEST_TIMEOUT = 20_000;
 
-// CSES problem sections → folder slugs for GitHub layout.
 const SECTION_SLUGS = {
   "Introductory Problems": "introductory-problems",
   "Sorting and Searching": "sorting-and-searching",
@@ -65,7 +64,6 @@ function isSessionInactive(html) {
   return /<form[^>]+action=["'][^"']*\/login|href=["'][^"']*\/login["']/i.test(html || "");
 }
 
-// Fetch a CSES page with session cookies from background worker.
 async function csesGet(path) {
   const url = path.startsWith("http") ? path : `${CSES}${path}`;
   let res;
@@ -148,7 +146,6 @@ export async function checkSession() {
   }
 }
 
-// Robust task list parsing that handles arbitrary whitespace and newlines.
 function parseProblemList(html) {
   const sections = html.split(/<h2>/i).slice(1);
   const allTasks = {};
@@ -157,7 +154,6 @@ function parseProblemList(html) {
     const sectionNameMatch = section.match(/^([^<]+)/);
     const sectionName = sectionNameMatch ? sectionNameMatch[1].trim() : "misc";
 
-    // Split section by <li class="task"
     const items = section.split(/<li\s+class=["']task["']/i).slice(1);
     for (const item of items) {
       const taskMatch = item.match(/href=["']\/problemset\/task\/(\d+)["'][^>]*>([^<]+)<\/a>/i);
@@ -185,9 +181,7 @@ async function getProblemMap() {
   return allTasks;
 }
 
-// Look for submission result IDs for a given task.
 async function findLatestSubmission(taskId) {
-  // Try both /problemset/task/ID/ and /problemset/task/ID
   let html = await getPageHtml(`/problemset/task/${taskId}/`);
   if (!isSessionActive(html)) {
     html = await getPageHtml(`/problemset/task/${taskId}`);
@@ -227,7 +221,6 @@ export async function inspectSubmission(resultId, expectedTaskId = "") {
   return { status: "waiting" };
 }
 
-// Extract source code from a CSES result page.
 function extractSource(html) {
   const patterns = [
     /<pre[^>]*class=["'][^"']*(?:prettyprint|linenums|source|code)[^"']*["'][^>]*>([\s\S]*?)<\/pre>/i,
@@ -260,7 +253,6 @@ function extractSource(html) {
   return null;
 }
 
-// Extract programming language from result page.
 function extractLanguage(html) {
   for (const row of html.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)) {
     const cells = [...row[1].matchAll(/<t[dh]\b[^>]*>([\s\S]*?)<\/t[dh]>/gi)].map((cell) =>
@@ -274,7 +266,6 @@ function extractLanguage(html) {
   return m ? m[1].trim() : "";
 }
 
-// Detect whether the result page indicates an accepted solution.
 function isAcceptedResult(html) {
   const resultRow = html.match(/<tr\b[^>]*>[\s\S]*?\bResult\b[\s\S]*?<\/tr>/i)?.[0] || html;
   if (/WRONG ANSWER|TIME LIMIT EXCEEDED|RUNTIME ERROR|COMPILE ERROR/i.test(resultRow)) {
@@ -351,7 +342,6 @@ function submissionUrl(taskId) {
   return `${CSES}/problemset/task/${taskId}`;
 }
 
-// Platform adapter shape used by sync.js.
 export const PLATFORM = {
   name: "cses",
   label: "CSES",
