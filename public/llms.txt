@@ -13,6 +13,9 @@ SolveBase uses GitHub OAuth with the public_repo scope. It does not require a pe
 - [Frequently asked questions](https://solvebase.dev/faq): Direct answers about pricing, platform workflows, repository visibility, GitHub access, and troubleshooting. Each question has a permanent fragment link.
 - [LeetCode to GitHub](https://solvebase.dev/leetcode-to-github): Save accepted solutions from standard LeetCode problem pages, organized by topic.
 - [Codeforces to GitHub](https://solvebase.dev/codeforces-to-github): Save accepted contest and practice solutions by rating after the final verdict.
+- [CSES to GitHub](https://solvebase.dev/cses-to-github): Save accepted CSES Problem Set solutions grouped by section, named by task ID.
+- [CodeChef to GitHub](https://solvebase.dev/codechef-to-github): Save accepted practice and contest solutions by problem rating, with an Unrated folder when no rating is published.
+- [GeeksforGeeks to GitHub](https://solvebase.dev/geeksforgeeks-to-github): Save accepted practice solutions grouped by difficulty, from School to Hard.
 - [Privacy policy](https://solvebase.dev/privacy): Data handling, browser permissions, local retention, and revoking access.
 - [Full text reference](https://solvebase.dev/llms-full.txt): Product facts, setup steps, supported platforms, and the full FAQ in plain text.
 
