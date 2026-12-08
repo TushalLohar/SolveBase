@@ -88,7 +88,6 @@
   }
 }
 
-/* Motion gives the marketing page a sense of product life without hiding content. */
 .site-reveal {
   animation: reveal-up 700ms both;
   animation-timeline: view();
