@@ -19,7 +19,6 @@ export function getPlatform(name) {
   return PLATFORMS[name] || null;
 }
 
-// Session flag each platform reports under.
 const SESSION_KEY = {
   codeforces: "cfOk",
   leetcode: "lcOk",
