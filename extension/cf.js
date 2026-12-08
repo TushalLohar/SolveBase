@@ -22,7 +22,7 @@ const { paced, noteOutcome, throttleBackoffMs } = pacer;
 
 const API = "https://codeforces.com/api";
 const WEEK = 7 * 24 * 60 * 60 * 1000;
-const MIN_RECHECK = 4 * 60 * 60 * 1000; // 4 hours — don't hammer API on repeated failures
+const MIN_RECHECK = 4 * 60 * 60 * 1000;
 const REQUEST_TIMEOUT = 30_000;
 
 const LANG_EXT = [
@@ -146,7 +146,6 @@ export async function handleExists(handle) {
 async function getRatingMap() {
   const cached = await store.get(store.KEYS.problemset, null);
   if (cached && Date.now() - cached.fetchedAt < WEEK) return cached.map;
-  // Don't re-fetch if a recent attempt failed
   if (cached && cached.failedAt && Date.now() - cached.failedAt < MIN_RECHECK) {
     return cached.map || {};
   }
@@ -159,7 +158,6 @@ async function getRatingMap() {
     await store.set(store.KEYS.problemset, { fetchedAt: Date.now(), map });
     return map;
   } catch {
-    // Record failure time so we don't hammer the API
     if (cached) {
       await store.set(store.KEYS.problemset, { ...cached, failedAt: Date.now() });
     }
@@ -434,9 +432,7 @@ async function fetchSource(sub) {
   });
 }
 
-// Resilient session check for Codeforces that checks an open tab, then the site itself.
 export async function checkSession() {
-  // 1. Try checking via open Codeforces tab if available
   if (chrome.tabs?.query && chrome.scripting?.executeScript) {
     try {
       const tabs = await chrome.tabs.query({
@@ -469,7 +465,6 @@ export async function checkSession() {
     }
   }
 
-  // Direct fetch fallback
   try {
     const res = await fetch("https://codeforces.com/", {
       credentials: "include",
@@ -497,7 +492,6 @@ export async function checkSession() {
   }
 }
 
-// Platform adapter shape used by sync.js.
 export const PLATFORM = {
   name: "codeforces",
   label: "Codeforces",
