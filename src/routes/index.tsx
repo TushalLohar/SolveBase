@@ -663,6 +663,15 @@ function Home() {
           <a href="/codeforces-to-github" className="underline underline-offset-4">
             Save Codeforces solutions to GitHub
           </a>
+          <a href="/cses-to-github" className="underline underline-offset-4">
+            Save CSES solutions to GitHub
+          </a>
+          <a href="/codechef-to-github" className="underline underline-offset-4">
+            Save CodeChef solutions to GitHub
+          </a>
+          <a href="/geeksforgeeks-to-github" className="underline underline-offset-4">
+            Save GeeksforGeeks solutions to GitHub
+          </a>
           <a href="/faq" className="underline underline-offset-4">
             All SolveBase questions and answers
           </a>
