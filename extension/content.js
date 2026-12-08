@@ -19,7 +19,6 @@
   let pendingLoaded = false;
   let scanning = false;
 
-  // ---- Problem context ----------------------------------------------------
   // Submits happen on /contest/<id>/submit, /gym/<id>/submit or
   // /problemset/submit — none of which carry the problem index in the URL, so
   // read it from the form. Problem pages are supported too (quick-submit box).
@@ -143,7 +142,6 @@
     chrome.runtime.sendMessage({ type: "cf-witness", action: "clear" }).catch(() => {});
   }
 
-  // ---- Ownership ----------------------------------------------------------
   function pageHandle() {
     const link =
       document.querySelector(".lang-chooser a[href^='/profile/']") ||
@@ -166,7 +164,6 @@
     return false;
   }
 
-  // ---- Verdicts -----------------------------------------------------------
   const REJECTED =
     /Wrong answer|Time limit exceeded|Runtime error|Compilation error|Memory limit exceeded|Idleness limit|Hacked|Skipped|Judgement failed/i;
   const WAITING = /In queue|Running|Testing|Pending|Compiling/i;
