@@ -107,12 +107,27 @@ function CodeforcesGuide() {
         <section className="mt-16">
           <h2 className="text-3xl font-black">Supported competitive-programming workflow</h2>
           <p className="mt-4 leading-7 text-muted-foreground">
-            SolveBase also supports CSES, CodeChef, GeeksforGeeks, and standard LeetCode problem
-            pages. See how to{" "}
+            SolveBase also saves solutions from{" "}
             <a href="/leetcode-to-github" className="font-semibold underline underline-offset-4">
-              save LeetCode solutions to GitHub
+              LeetCode
+            </a>
+            ,{" "}
+            <a href="/cses-to-github" className="font-semibold underline underline-offset-4">
+              CSES
+            </a>
+            ,{" "}
+            <a href="/codechef-to-github" className="font-semibold underline underline-offset-4">
+              CodeChef
+            </a>
+            , and{" "}
+            <a
+              href="/geeksforgeeks-to-github"
+              className="font-semibold underline underline-offset-4"
+            >
+              GeeksforGeeks
             </a>{" "}
-            in the same repository, or connect an existing compatible solutions repository.
+            into the same repository, or you can connect an existing compatible solutions
+            repository.
           </p>
         </section>
         <p className="mt-8 text-sm leading-7 text-muted-foreground">
