@@ -103,7 +103,19 @@ function LeetCodeGuide() {
           <a href="/codeforces-to-github" className="font-semibold underline underline-offset-4">
             save Codeforces solutions to GitHub
           </a>{" "}
-          with rating folders and final-verdict checks.
+          with rating folders and final-verdict checks. SolveBase also supports{" "}
+          <a href="/cses-to-github" className="font-semibold underline underline-offset-4">
+            CSES
+          </a>
+          ,{" "}
+          <a href="/codechef-to-github" className="font-semibold underline underline-offset-4">
+            CodeChef
+          </a>
+          , and{" "}
+          <a href="/geeksforgeeks-to-github" className="font-semibold underline underline-offset-4">
+            GeeksforGeeks
+          </a>
+          .
         </p>
         <p className="mt-4 text-sm leading-7 text-muted-foreground">
           See the{" "}
