@@ -162,7 +162,7 @@ export const CODEFORCES_FAQS: FaqItem[] = [
   },
 ];
 
-export const ADDITIONAL_PLATFORM_FAQS: FaqItem[] = [
+export const CSES_FAQS: FaqItem[] = [
   {
     id: "cses-sync",
     question: "How do I save CSES solutions to GitHub automatically?",
@@ -170,18 +170,74 @@ export const ADDITIONAL_PLATFORM_FAQS: FaqItem[] = [
       "Install SolveBase, enable CSES, choose a public GitHub repository, and connect GitHub. Stay signed in to CSES and submit on its problem set task pages with the extension active. SolveBase saves newly accepted solutions under the cses folder, grouped by problem set section, and updates the repository README summary.",
   },
   {
+    id: "cses-folders",
+    question: "How does SolveBase organize CSES solutions in GitHub?",
+    answer:
+      "Each accepted CSES solution is saved under cses/<section>/, where the section is the CSES Problem Set chapter, such as cses/sorting-and-searching/ or cses/dynamic-programming/. The file name starts with the CSES task ID followed by the problem name, for example 1068 - Weird Algorithm.cpp.",
+  },
+  {
+    id: "cses-verdict",
+    question: "Does SolveBase save CSES submissions that fail some tests?",
+    answer:
+      "No. SolveBase reads the CSES result page and saves the source only when the result is accepted. Submissions with wrong answers, time limits, or runtime errors are not committed.",
+  },
+  {
+    id: "cses-history",
+    question: "Can SolveBase import CSES problems I solved before installing it?",
+    answer:
+      "No. SolveBase saves new accepted CSES submissions made while the extension is active. It does not bulk-download your earlier CSES results, but it indexes compatible solution files already in a connected repository.",
+  },
+];
+
+export const CODECHEF_FAQS: FaqItem[] = [
+  {
     id: "codechef-sync",
     question: "How do I save CodeChef solutions to GitHub automatically?",
     answer:
       "Install SolveBase, enable CodeChef, enter the requested username, and connect a public GitHub repository. Submit on a supported CodeChef problem or submission page while signed in and with the extension active. SolveBase saves newly accepted solutions under the codechef folder by problem rating; problems without an available rating use an Unrated folder.",
   },
   {
+    id: "codechef-folders",
+    question: "How does SolveBase organize CodeChef solutions in GitHub?",
+    answer:
+      "SolveBase groups CodeChef solutions into rating folders rounded down to the nearest 100, such as codechef/1400/ for a problem rated 1450. When CodeChef does not publish a difficulty rating for a problem, the solution is saved in codechef/Unrated/.",
+  },
+  {
+    id: "codechef-username",
+    question: "Why does SolveBase ask for my CodeChef username?",
+    answer:
+      "SolveBase uses your CodeChef username to confirm that an accepted submission belongs to you before saving it. If the submission owner does not match the username you entered, the solution is not committed.",
+  },
+  {
+    id: "codechef-contests",
+    question: "Does SolveBase work during CodeChef contests?",
+    answer:
+      "Yes. SolveBase supports CodeChef problem and submit pages for both practice and contest problems, and saves the solution once CodeChef reports an accepted verdict.",
+  },
+];
+
+export const GFG_FAQS: FaqItem[] = [
+  {
     id: "geeksforgeeks-sync",
     question: "How do I save GeeksforGeeks solutions to GitHub automatically?",
     answer:
       "Install SolveBase, enable GeeksforGeeks, enter the requested username, and connect a public GitHub repository. Submit a practice problem while signed in and with the extension active. SolveBase saves newly accepted solutions under the geeksforgeeks folder, grouped by problem difficulty, and updates the repository README summary.",
   },
+  {
+    id: "geeksforgeeks-folders",
+    question: "How does SolveBase organize GeeksforGeeks solutions in GitHub?",
+    answer:
+      "SolveBase groups GeeksforGeeks solutions by the problem's difficulty: School, Basic, Easy, Medium, or Hard. For example, a medium problem is saved under geeksforgeeks/Medium/.",
+  },
+  {
+    id: "geeksforgeeks-detection",
+    question: "Will SolveBase re-save a GeeksforGeeks problem I only open?",
+    answer:
+      "No. SolveBase saves a GeeksforGeeks solution only after you click Submit on a practice problem and the page then shows an accepted result. Opening a problem you already solved does not create a new commit.",
+  },
 ];
+
+export const ADDITIONAL_PLATFORM_FAQS: FaqItem[] = [...CSES_FAQS, ...CODECHEF_FAQS, ...GFG_FAQS];
 
 export const ACCESS_FAQS: FaqItem[] = [
   {
