@@ -3,7 +3,7 @@ import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const EXTERNAL_SCRIPT_ORIGINS = ["https://datafast.app"];
+const EXTERNAL_SCRIPT_ORIGINS = ["https://datafast.app", "https://www.googletagmanager.com"];
 const outputDir = fileURLToPath(new URL("../dist/client", import.meta.url));
 
 function htmlFiles(dir: string): string[] {

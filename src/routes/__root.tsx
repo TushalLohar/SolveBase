@@ -12,6 +12,20 @@ import { type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 
+const GTAG_ID = "GTM-WFFMGLJM";
+const googleTagScripts = import.meta.env.PROD
+  ? [
+      { src: `https://www.googletagmanager.com/gtm.js?id=${GTAG_ID}`, async: true },
+      {
+        children: `
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+`,
+      },
+    ]
+  : [];
+
 function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -94,6 +108,7 @@ export const Route = createRootRoute({
       { rel: "icon", type: "image/png", sizes: "192x192", href: "/favicon-192.png" },
     ],
     scripts: [
+      ...googleTagScripts,
       {
         src: "https://datafast.app/js/script.js",
         defer: true,
