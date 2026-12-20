@@ -240,7 +240,13 @@ function Home() {
             FAQ
           </a>
         </nav>
-        <a href={CHROME_WEB_STORE_URL} target="_blank" rel="noreferrer" className="cta-small">
+        <a
+          href={CHROME_WEB_STORE_URL}
+          target="_blank"
+          rel="noreferrer"
+          onClick={() => window.gtag?.("event", "chrome_store_click", { link_location: "nav" })}
+          className="cta-small"
+        >
           <Download className="h-3.5 w-3.5" /> Install free
         </a>
       </header>
@@ -263,7 +269,15 @@ function Home() {
             automatically.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-4">
-            <a href={CHROME_WEB_STORE_URL} target="_blank" rel="noreferrer" className="cta-primary">
+            <a
+              href={CHROME_WEB_STORE_URL}
+              target="_blank"
+              rel="noreferrer"
+              onClick={() =>
+                window.gtag?.("event", "chrome_store_click", { link_location: "hero" })
+              }
+              className="cta-primary"
+            >
               <Download className="h-4 w-4" /> Add to Chrome
             </a>
             <a
@@ -603,7 +617,15 @@ function Home() {
             tell the story.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
-            <a href={CHROME_WEB_STORE_URL} target="_blank" rel="noreferrer" className="cta-primary">
+            <a
+              href={CHROME_WEB_STORE_URL}
+              target="_blank"
+              rel="noreferrer"
+              onClick={() =>
+                window.gtag?.("event", "chrome_store_click", { link_location: "footer" })
+              }
+              className="cta-primary"
+            >
               Install SolveBase <Download className="h-4 w-4" />
             </a>
             <a

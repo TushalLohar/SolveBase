@@ -45,6 +45,9 @@ function GettingStarted() {
         </p>
         <a
           href={CHROME_WEB_STORE_URL}
+          onClick={() =>
+            window.gtag?.("event", "chrome_store_click", { link_location: "getting-started" })
+          }
           target="_blank"
           rel="noreferrer"
           className="cta-primary mt-8 inline-flex"

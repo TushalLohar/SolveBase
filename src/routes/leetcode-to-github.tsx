@@ -40,6 +40,9 @@ function LeetCodeGuide() {
         </p>
         <a
           href={CHROME_WEB_STORE_URL}
+          onClick={() =>
+            window.gtag?.("event", "chrome_store_click", { link_location: "leetcode-to-github" })
+          }
           target="_blank"
           rel="noreferrer"
           className="cta-primary mt-8 inline-flex"

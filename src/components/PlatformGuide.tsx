@@ -48,6 +48,9 @@ export function PlatformGuide({
         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">{intro}</p>
         <a
           href={CHROME_WEB_STORE_URL}
+          onClick={() =>
+            window.gtag?.("event", "chrome_store_click", { link_location: path.slice(1) })
+          }
           target="_blank"
           rel="noreferrer"
           className="cta-primary mt-8 inline-flex"
